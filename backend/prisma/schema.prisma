@@ -11,17 +11,22 @@ datasource db {
 }
 
 model Category {
-  id       Int       @id @default(autoincrement())
+  id       Int        @id @default(autoincrement())
   name     String
+  icon     String?    // emoji de la categoría
+  count    Int        @default(0)
   products Producto[]
 }
 
 model Producto {
-  id         Int       @id @default(autoincrement())
-  name       String
-  description String?
-  price      Float
-  createdAt  DateTime  @default(now())
-  categoryId Int?
-  category   Category? @relation(fields: [categoryId], references: [id])
+  id          Int       @id @default(autoincrement())
+  name        String
+  desc        String?   // descripción corta para la card
+  price       Float
+  oldPrice    Float?    // precio tachado (null si no hay descuento)
+  icon        String?   // emoji del producto 
+  badge       String?   // "sale" | "new" | "rx" | null
+  createdAt   DateTime  @default(now())
+  categoryId  Int?
+  category    Category? @relation(fields: [categoryId], references: [id])
 }
